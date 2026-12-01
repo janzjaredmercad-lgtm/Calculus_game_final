@@ -88,24 +88,31 @@ def check_derivative(answer, function):
 
 
 def format_expression(expression):
+    u = sp.Wild("u")
+    expression = expression.replace(sp.tan(u)**2, sp.sec(u)**2 - 1)
+    expression = expression.replace(sp.cot(u)**2, sp.csc(u)**2 - 1)
+
     text = str(expression)
     text = text.replace("**", "^")
     text = text.replace("exp(x)", "e^x")
     text = text.replace("7*exp(-2*x)", "7*e^(-2x)")
     for i in range(2, 10):
         text = text.replace(f"exp({i}*x)", f"e^({i}*x)")
-    text = text.replace("tan(x)^2 + 1", "sec(x)^2")
-    text = text.replace("-cot(x)^2 - 1", "-csc(x)^2")
     text = text.replace("log", "ln")
     return text
 
 def format_expression_entity(expression):
+    u = sp.Wild("u")
+    expression = expression.replace(sp.tan(u)**2, sp.sec(u)**2 - 1)
+    expression = expression.replace(sp.cot(u)**2, sp.csc(u)**2 - 1)
+    
     text = str(expression)
     text = text.replace("**", "^")
     text = text.replace("exp(x)", "e^x")
     text = text.replace("7*exp(-2*x)", "7*e^(-2x)")
     for i in range(2, 10):
         text = text.replace(f"exp({i}*x)", f"e^({i}*x)")
-    text = text.replace("tan(x)^2 + 1", "sec(x)^2")
-    text = text.replace("-cot(x)^2 - 1", "-csc(x)^2")
+    text = text.replace("log", "ln")
+    text = text.replace("*", "")
+    
     return text
