@@ -19,7 +19,7 @@ class Game:
     def __init__(self):
         pygame.init()
         pygame.display.set_caption("Derivative Defender")
-        self.screen = pygame.display.set_mode((640, 480))
+        self.screen = pygame.display.set_mode((640, 480), pygame.FULLSCREEN | pygame.SCALED)
         self.display = pygame.Surface((640, 480), pygame.SRCALPHA)
         self.display_2 = pygame.Surface((640, 480))
         self.clock = pygame.time.Clock()
@@ -209,6 +209,13 @@ class Game:
         close_text = self.font_small.render("Press q to close", True, (173, 193, 255))
         self.display.blit(close_text, (110, 360))
 
+    def draw_exit_screen(self):
+        panel = pygame.Rect(200, 230, 300, 40)
+        pygame.draw.rect(self.display, (18, 21, 34), panel)
+        pygame.draw.rect(self.display, (176, 194, 255), panel, 1)
+        title = self.font.render("Press enter to quit, esc to go back", True, (255, 238, 160))
+        self.display.blit(title, (220, 240))
+
     def run(self):
         pygame.mixer.music.load("data/music.wav")
         pygame.mixer.music.set_volume(0.5)
@@ -295,6 +302,9 @@ class Game:
                     sys.exit()
 
                 if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_ESCAPE:
+                        pygame.quit()
+                        sys.exit()
                     if event.key == pygame.K_q:
                         self.formulas_open = not self.formulas_open
                         continue

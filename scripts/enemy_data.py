@@ -2,7 +2,7 @@ LEVEL_ENEMIES = [
     [
         ("trigonometric", "sin(x)"),
         ("weak_trigonometric", "tan(x)"),
-        ("polynomial", "5e^x"),
+        ("exponential", "5e^x"),
         ("weak_exponential", "7e^(-2x)"),
     ],
     [

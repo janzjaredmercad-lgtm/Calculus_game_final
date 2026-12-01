@@ -13,6 +13,7 @@ Controls:
 - Backspace: erase one character
 - Delete: clear the answer
 - q: open or close the formula guide
+- Esc to quit
 
 Rules:
 - Use `^` for powers. Both 2*x and 2x work, Ex: enter 2x
