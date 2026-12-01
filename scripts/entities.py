@@ -86,7 +86,7 @@ class Enemy(PhysicsEntity):
         if kind in ["exponential", "trigonometric", "logarithmic"]:
             self.max_health = 2
         if kind == "boss":
-            self.max_health = 6
+            self.max_health = 5
         self.health = self.max_health
 
     def update(self, tilemap, movement=(0, 0)):
