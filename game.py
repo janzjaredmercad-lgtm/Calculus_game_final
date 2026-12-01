@@ -18,7 +18,7 @@ from scripts.utils import Animation, load_image, load_images
 class Game:
     def __init__(self):
         pygame.init()
-        pygame.display.set_caption("Derivative Defender")
+        pygame.display.set_caption("Derivative Shooter")
         self.screen = pygame.display.set_mode((640, 480), pygame.FULLSCREEN | pygame.SCALED)
         self.display = pygame.Surface((640, 480), pygame.SRCALPHA)
         self.display_2 = pygame.Surface((640, 480))
@@ -214,7 +214,8 @@ class Game:
         pygame.draw.rect(self.display, (18, 21, 34), panel)
         pygame.draw.rect(self.display, (176, 194, 255), panel, 1)
         title = self.font.render("Press enter to quit, esc to go back", True, (255, 238, 160))
-        self.display.blit(title, (220, 240))
+        title_rect = title.get_rect(center=(panel.centerx, panel.y + 35))
+        self.display.blit(title, title_rect)
 
     def run(self):
         pygame.mixer.music.load("data/music.wav")
