@@ -9,7 +9,7 @@ LEVEL_ENEMIES = [
         ("weak_logarithmic", "4ln(x)"),
         ("exponential", "2e^(3x)"),
         ("trigonometric", "sec(x)"),
-        ("trigonometric", "2tan(4x+2)"),
+        ("weak_trigonometric", "2tan(4x+2)"),
     ],
     [
         ("polynomial", "x^4 + 3x^3 + 2x^2 + 6x - 5"),
